@@ -6,13 +6,26 @@ This repo is the official code for our CVPR2025 paper "[Locality-Aware Zero-Shot
 ## Installation
 Follow the instructions to install dependencies.
 
-```shell
-git clone git@github.com:OreoChocolate/LAIN.git
+**Note for RTX 50-series GPU users (RTX 5060 Ti, 5070, 5080, 5090):**
+- Use Python 3.11 (not 3.8)
+- Use PyTorch Nightly with CUDA 12.8 for sm_120 compute capability support
+- See installation commands below
 
-conda create -n lain python=3.8.18
-conda activate lain   
-conda install pytorch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1  pytorch-cuda=11.8 -c pytorch -c nvidia
-pip  matplotlib, tqdm, scipy, regex, ftfy, wandb, gdown
+```shell
+git clone https://github.com/Grappler1992/LAIN_Exp.git
+
+# For RTX 50-series GPUs (5060 Ti, 5070, 5080, 5090 with sm_120):
+conda create -n lain python=3.11
+conda activate lain
+python -m pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+
+# For older GPUs (RTX 40-series and below):
+# conda create -n lain python=3.8.18
+# conda activate lain
+# conda install pytorch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 pytorch-cuda=11.8 -c pytorch -c nvidia
+
+# Install other dependencies
+pip install matplotlib tqdm scipy regex ftfy wandb gdown
 
 cd pocket
 pip install -e .

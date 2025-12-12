@@ -93,7 +93,7 @@ def main(rank, args):
 
     if os.path.exists(args.resume):
         print(f"===>>> Rank {rank}: continue from saved checkpoint {args.resume}")
-        checkpoint = torch.load(args.resume, map_location='cpu')
+        checkpoint = torch.load(args.resume, map_location='cpu', weights_only=False)
         lain.load_state_dict(checkpoint['model_state_dict'],strict=False)
     else:
         print(f"=> Rank {rank}: start from a randomly initialised model")

@@ -66,10 +66,16 @@ Anaconda/miniconda is recommended for environment management. Follow the steps b
 
 ```bash
 # Create conda environment (python>=3.5)
+# For modern GPUs (RTX 30-series and above), Python 3.8+ is recommended
 conda create --name pocket python=3.8
 conda activate pocket
-# Install pytorch>=1.5.1
-conda install pytorch torchvision cudatoolkit=10.2 -c pytorch
+
+# Install PyTorch (adjust CUDA version based on your GPU)
+# For RTX 50-series (sm_120): use PyTorch nightly with CUDA 12.8
+# python -m pip install --pre torch torchvision --index-url https://download.pytorch.org/whl/nightly/cu128
+# For older GPUs: use stable PyTorch with appropriate CUDA version
+conda install pytorch torchvision -c pytorch
+
 pip install matplotlib tqdm scipy
 # Install Pocket under any desired directory
 git clone https://github.com/fredzzhang/pocket.git

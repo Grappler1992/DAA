@@ -118,7 +118,7 @@ class Detr(nn.Module):
             frozen_weights = cfg.MODEL.DETR.FROZEN_WEIGHTS
             if frozen_weights != '':
                 print("LOAD pre-trained weights")
-                weight = torch.load(frozen_weights, map_location=lambda storage, loc: storage)['model']
+                weight = torch.load(frozen_weights, map_location=lambda storage, loc: storage, weights_only=False)['model']
                 new_weight = {}
                 for k, v in weight.items():
                     if 'detr.' in k:

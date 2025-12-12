@@ -33,7 +33,7 @@ def main():
     if args.source_model.startswith("https"):
         checkpoint = torch.hub.load_state_dict_from_url(args.source_model, map_location="cpu", check_hash=True)
     else:
-        checkpoint = torch.load(args.source_model, map_location="cpu")
+        checkpoint = torch.load(args.source_model, map_location="cpu", weights_only=False)
     model_to_convert = checkpoint["model"]
 
     model_converted = {}
