@@ -155,15 +155,237 @@ class PromptLearner(nn.Module):
 
         return prompts
 
-class CustomCLIP(nn.Module):
-    def __init__(self, args, classnames, clip_model):
+
+class AttributeTextEncoder(nn.Module):
+    """
+    Encode LLM attribute descriptions as fixed CLIP text embeddings.
+
+    This module encodes attribute descriptions once during initialization
+    and keeps them fixed (no_grad) during training. This allows Unseen verbs
+    to leverage LLM knowledge through learned cross-attention.
+
+    Args:
+        verb_attributes_dict: {0: {'verb': 'ride', 'pose': '...', 'contact': '...', 'spatial': '...'}, ...}
+        clip_model: Pretrained CLIP model
+    """
+    def __init__(self, verb_attributes_dict, clip_model):
         super().__init__()
+        self.num_verbs = len(verb_attributes_dict)
+        self.dtype = clip_model.dtype
+
+        # CLIP text encoder (fixed, no gradient)
+        self.text_encoder = TextEncoder(clip_model)
+        self.text_encoder.eval()
+        for param in self.text_encoder.parameters():
+            param.requires_grad = False
+
+        # Encode and register LLM descriptions as buffers (1 time only)
+        self.register_buffer('pose_embeds',
+                           self._encode_attributes('pose', verb_attributes_dict, clip_model))
+        self.register_buffer('contact_embeds',
+                           self._encode_attributes('contact', verb_attributes_dict, clip_model))
+        self.register_buffer('spatial_embeds',
+                           self._encode_attributes('spatial', verb_attributes_dict, clip_model))
+
+        print(f"[AttributeTextEncoder] Encoded {self.num_verbs} verbs × 3 attributes as fixed embeddings [512]")
+
+    def _encode_attributes(self, attr_type, verb_attrs, clip_model):
+        """Encode LLM attribute descriptions to CLIP text features (fixed)."""
+        descriptions = []
+        for i in range(self.num_verbs):
+            desc = f"a person with {attr_type}: {verb_attrs[i][attr_type]}"
+            descriptions.append(desc)
+
+        # Tokenize
+        tokenized = torch.cat([tokenize(desc) for desc in descriptions])
+
+        with torch.no_grad():
+            # CLIP text encoding
+            prompts = clip_model.token_embedding(tokenized).type(self.dtype)
+            prompts = prompts + clip_model.positional_embedding.type(self.dtype)
+            text_features = self.text_encoder(prompts, tokenized)  # [117, 512] (CLIP ViT-B/16)
+            # Normalize
+            text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+
+        return text_features  # [117, 512]
+
+    def forward(self):
+        """
+        Return fixed attribute embeddings.
+
+        Returns:
+            Dict of fixed attribute embeddings:
+            {
+                'pose': [117, 512],
+                'contact': [117, 512],
+                'spatial': [117, 512]
+            }
+        """
+        return {
+            'pose': self.pose_embeds,
+            'contact': self.contact_embeds,
+            'spatial': self.spatial_embeds
+        }
+
+
+class AttributePromptLearner(nn.Module):
+    """
+    [DEPRECATED] Attribute-specific prompt learner for DAA method.
+
+    NOTE: This class is kept for backward compatibility but is NO LONGER USED
+    in the redesigned DAA. Use AttributeTextEncoder instead for fixed LLM embeddings.
+
+    Extends PromptLearner to handle 3 attribute types (pose, contact, spatial).
+    Generates separate learnable context tokens for each attribute.
+
+    Args:
+        args: Arguments containing N_CTX, CSC, etc.
+        verb_attributes_dict: Dict mapping verb indices to attribute descriptions
+            {0: {'verb': 'ride', 'pose': '...', 'contact': '...', 'spatial': '...'},  ...}
+        clip_model: CLIP model for embedding
+    """
+    def __init__(self, args, verb_attributes_dict, clip_model):
+        super().__init__()
+        self.args = args
+        self.verb_attributes = verb_attributes_dict
+        self.num_verbs = len(verb_attributes_dict)
+
+        dtype = clip_model.dtype
+        ctx_dim = clip_model.ln_final.weight.shape[0]
+
+        # Context length for attributes (use same as main prompt learner)
+        n_ctx = args.N_CTX
+
+        # Separate learnable contexts for each attribute
+        if args.CSC:  # Class-specific context
+            print("Initializing class-specific attribute contexts")
+            self.ctx_pose = nn.Parameter(torch.empty(self.num_verbs, n_ctx, ctx_dim, dtype=dtype))
+            self.ctx_contact = nn.Parameter(torch.empty(self.num_verbs, n_ctx, ctx_dim, dtype=dtype))
+            self.ctx_spatial = nn.Parameter(torch.empty(self.num_verbs, n_ctx, ctx_dim, dtype=dtype))
+        else:
+            print("Initializing generic attribute contexts")
+            self.ctx_pose = nn.Parameter(torch.empty(n_ctx, ctx_dim, dtype=dtype))
+            self.ctx_contact = nn.Parameter(torch.empty(n_ctx, ctx_dim, dtype=dtype))
+            self.ctx_spatial = nn.Parameter(torch.empty(n_ctx, ctx_dim, dtype=dtype))
+
+        # Initialize contexts
+        nn.init.normal_(self.ctx_pose, std=0.02)
+        nn.init.normal_(self.ctx_contact, std=0.02)
+        nn.init.normal_(self.ctx_spatial, std=0.02)
+
+        # Set n_ctx and dtype BEFORE calling _tokenize_attributes
+        self.n_ctx = n_ctx
+        self.dtype = dtype
+
+        # Tokenize attribute descriptions for all verbs
+        self.tokenized_pose = self._tokenize_attributes('pose', clip_model, dtype)
+        self.tokenized_contact = self._tokenize_attributes('contact', clip_model, dtype)
+        self.tokenized_spatial = self._tokenize_attributes('spatial', clip_model, dtype)
+
+        print(f"AttributePromptLearner initialized for {self.num_verbs} verbs")
+
+    def _tokenize_attributes(self, attr_type, clip_model, dtype):
+        """Tokenize attribute descriptions for all verbs."""
+        descriptions = []
+        for i in range(self.num_verbs):
+            # Format: "a person with {attr_type}: {description}"
+            desc = f"a person with {attr_type}: {self.verb_attributes[i][attr_type]}"
+            descriptions.append(desc)
+
+        # Tokenize all descriptions
+        tokenized = torch.cat([tokenize(desc) for desc in descriptions])
+
+        with torch.no_grad():
+            embedding = clip_model.token_embedding(tokenized).type(dtype)
+
+        # Extract prefix (SOS) and suffix (after context tokens, to EOS)
+        prefix = embedding[:, :1, :]  # SOS token
+        suffix = embedding[:, 1 + self.n_ctx:, :]  # After context, to EOS
+
+        return {
+            'tokenized': tokenized,
+            'prefix': prefix,
+            'suffix': suffix
+        }
+
+    def forward_attribute(self, ctx, token_dict):
+        """Generate prompts for one attribute type."""
+        if ctx.dim() == 2:
+            # Expand to class-specific if needed
+            ctx = ctx.unsqueeze(0).expand(self.num_verbs, -1, -1)
+
+        device = ctx.device
+
+        # Concatenate: [prefix] + [context] + [suffix]
+        prompts = torch.cat([
+            token_dict['prefix'].to(device),  # (num_verbs, 1, dim)
+            ctx,                   # (num_verbs, n_ctx, dim)
+            token_dict['suffix'].to(device)   # (num_verbs, *, dim)
+        ], dim=1)
+
+        return prompts, token_dict['tokenized']
+
+    def forward(self):
+        """
+        Generate prompts for all 3 attributes.
+
+        Returns:
+            Dict with prompts and tokenized for each attribute:
+            {
+                'pose': {'prompts': [num_verbs, L, 512], 'tokenized': [num_verbs, L]},
+                'contact': {...},
+                'spatial': {...}
+            }
+        """
+        prompts_pose, tok_pose = self.forward_attribute(self.ctx_pose, self.tokenized_pose)
+        prompts_contact, tok_contact = self.forward_attribute(self.ctx_contact, self.tokenized_contact)
+        prompts_spatial, tok_spatial = self.forward_attribute(self.ctx_spatial, self.tokenized_spatial)
+
+        return {
+            'pose': {'prompts': prompts_pose, 'tokenized': tok_pose},
+            'contact': {'prompts': prompts_contact, 'tokenized': tok_contact},
+            'spatial': {'prompts': prompts_spatial, 'tokenized': tok_spatial}
+        }
+
+
+class CustomCLIP(nn.Module):
+    def __init__(self, args, classnames, clip_model, verb_attributes=None):
+        super().__init__()
+        self.args = args
         self.prompt_learner = PromptLearner(args, classnames, clip_model)
         self.tokenized_prompts = self.prompt_learner.tokenized_prompts
+
+        # NEW: Attribute text encoder (FIXED embeddings)
+        self.use_attributes = hasattr(args, 'use_attributes') and args.use_attributes
+        if self.use_attributes and verb_attributes is not None:
+            self.attribute_text_encoder = AttributeTextEncoder(
+                verb_attributes, clip_model
+            )
+            print("CustomCLIP: AttributeTextEncoder enabled (FIXED LLM embeddings, 768-dim)")
+        else:
+            self.attribute_text_encoder = None
+
         self.image_encoder = clip_model.visual
         self.text_encoder = TextEncoder(clip_model)
         self.logit_scale = clip_model.logit_scale
         self.dtype = clip_model.dtype
+
+    def encode_attributes(self):
+        """
+        Return fixed LLM attribute embeddings.
+
+        Returns:
+            Dict of fixed attribute text features:
+            {
+                'pose': [117, 512],
+                'contact': [117, 512],
+                'spatial': [117, 512]
+            }
+        """
+        if not self.use_attributes or self.attribute_text_encoder is None:
+            return None
+
+        return self.attribute_text_encoder()  # Returns fixed buffers
 
     def forward(self, image):
         image_features = self.image_encoder(image.type(self.dtype))
@@ -229,4 +451,3 @@ def tokenize(texts: Union[str, List[str]], context_length: int = 77, truncate: b
         result[i, :len(tokens)] = torch.tensor(tokens)
 
     return result
-

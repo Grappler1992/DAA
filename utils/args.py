@@ -170,10 +170,34 @@ def get_args():
     parser.add_argument('--CTX_INIT', type=str, default='')  # initialization words
     parser.add_argument('--CLASS_TOKEN_POSITION', type=str, default='end')  # # 'middle' or 'end' or 'front'
 
+    ## DAA (Decompose, Align, and Adapt) - Attribute-aware attention
+    parser.add_argument('--use_attributes', action='store_true',
+                        help='Enable attribute-aware attention (DAA method)')
+    parser.add_argument('--attr_rank', type=int, default=64,
+                        help='Low-rank dimension for attribute adaptation')
+    parser.add_argument('--attr_loss_weight', type=float, default=0.5,
+                        help='Weight for auxiliary attribute loss')
+    parser.add_argument('--attr_json_path', type=str,
+                        default='data/hico_verb_attributes.json',
+                        help='Path to pre-generated verb attributes JSON')
+    parser.add_argument('--attr_gating', type=str, default='learnable',
+                        choices=['learnable', 'mlp'],
+                        help='Gating type: learnable scalars or MLP')
+    parser.add_argument('--attr_combine_weight', type=float, default=0.5,
+                        help='Weight for combining attribute logits with original logits (0.0-1.0)')
+    parser.add_argument('--unseen_verb_reg_weight', type=float, default=0.1,
+                        help='Weight for unseen verb KL-divergence regularization loss')
+    parser.add_argument('--freeze_text_proj', action='store_true',
+                        help='Freeze daa_text_proj to prevent LLM embedding distortion for unseen verbs')
+
     # miscellaneous
     parser.add_argument('--job_id', default=1985, type=int)
     parser.add_argument('--vis', action='store_true')
     parser.add_argument('--debug', default=False, action='store_true')
+    parser.add_argument('--wandb_project', default='LAIN_DAA', type=str,
+                        help='Wandb project name')
+    parser.add_argument('--wandb_run_name', default=None, type=str,
+                        help='Wandb run name (defaults to output_dir if not specified)')
 
 
     parser.add_argument('--seed', default=66, type=int)

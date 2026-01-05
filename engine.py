@@ -97,13 +97,21 @@ class CustomisedDLE(DistributedLearningEngine):
         with amp.autocast(enabled=self.args.amp):
             loss_dict = self._state.net(
                 *self._state.inputs, targets=self._state.targets)
-        if loss_dict['interaction_loss'].isnan():
-            raise ValueError(f"The HOI loss is NaN for rank {self._rank}")
+
+        # Check for NaN or Inf in all loss components
+        for loss_name, loss_value in loss_dict.items():
+            if torch.isnan(loss_value) or torch.isinf(loss_value):
+                print(f"Warning: {loss_name} is {loss_value.item()} for rank {self._rank}")
+                raise ValueError(f"The {loss_name} is invalid (NaN/Inf) for rank {self._rank}")
 
         if self.args.amp:
             self._state.loss = sum(loss for loss in loss_dict.values())
             self._state.optimizer.zero_grad(set_to_none=True)
             self.scaler.scale(self._state.loss).backward()
+            # Apply gradient clipping for AMP mode
+            if self.max_norm > 0:
+                self.scaler.unscale_(self._state.optimizer)
+                torch.nn.utils.clip_grad_norm_(self._state.net.parameters(), self.max_norm)
             self.scaler.step(self._state.optimizer)
             self.scaler.update()
         else:

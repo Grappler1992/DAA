@@ -1,0 +1,712 @@
+{
+  "metadata": {
+    "num_verbs": 117,
+    "attributes": ["pose", "contact", "spatial"],
+    "generation_method": "Claude Sonnet 4.5 generation",
+    "description": "Verb-level attribute descriptions for HICO-DET zero-shot HOI detection"
+  },
+  "verb_attributes": [
+    {
+      "verb": "adjust",
+      "pose": "Arms extended toward object, fingers positioned for manipulation, body stable",
+      "contact": "Fingertips grasp edges or controls, hands twist or push gently",
+      "spatial": "Person stands close facing object, hands at object level"
+    },
+    {
+      "verb": "assemble",
+      "pose": "Bent forward or upright, hands positioned to connect parts, focused posture",
+      "contact": "Hands hold separate pieces, fingers align and press components together",
+      "spatial": "Person positioned over workspace, parts held close together"
+    },
+    {
+      "verb": "block",
+      "pose": "Arms raised or extended as barrier, body positioned defensively, legs braced",
+      "contact": "Hands or body surface intercept object path, firm contact stops motion",
+      "spatial": "Person positioned between object and target, blocking trajectory"
+    },
+    {
+      "verb": "blow",
+      "pose": "Head tilted toward object, mouth pursed, chest expanded for breath",
+      "contact": "Lips direct air stream toward object, no physical touch required",
+      "spatial": "Face positioned close to object, breath directed at surface"
+    },
+    {
+      "verb": "board",
+      "pose": "Leg lifted stepping onto object, body weight shifting upward and forward",
+      "contact": "Foot plants on object surface, hands may grasp for support",
+      "spatial": "Person transitions from ground level onto elevated object"
+    },
+    {
+      "verb": "break",
+      "pose": "Arms pulling apart or striking down, body exerting force, muscles tensed",
+      "contact": "Hands grip opposite sides, apply separating force until rupture",
+      "spatial": "Person positioned to apply leverage, object between or under hands"
+    },
+    {
+      "verb": "brush_with",
+      "pose": "Arm moves in sweeping motion, wrist flexible, body stable or moving",
+      "contact": "Brush bristles stroke object surface, light to moderate pressure applied",
+      "spatial": "Person beside or over object, brush moves across surface"
+    },
+    {
+      "verb": "buy",
+      "pose": "Standing upright, arm extended to hand over payment or receive item",
+      "contact": "Hand gives money or card, receives object from seller",
+      "spatial": "Person faces seller across counter, transaction at waist height"
+    },
+    {
+      "verb": "carry",
+      "pose": "Upright stance, arms bent or extended, shoulders aligned with load",
+      "contact": "Hands grasp object firmly, arms support weight from below or sides",
+      "spatial": "Object held close to body or at arm's length, waist to chest level"
+    },
+    {
+      "verb": "catch",
+      "pose": "Arms extended forward, hands open and ready, body positioned to receive",
+      "contact": "Hands close around incoming object, fingers grip upon contact",
+      "spatial": "Person faces approaching object, hands positioned along trajectory"
+    },
+    {
+      "verb": "chase",
+      "pose": "Body leaning forward in running motion, legs pumping, arms swinging",
+      "contact": "Minimal or no contact, reaching toward fleeing object",
+      "spatial": "Person positioned behind moving object, closing distance rapidly"
+    },
+    {
+      "verb": "check",
+      "pose": "Head lowered examining object, hand may hold or point, focused posture",
+      "contact": "Fingers touch or hold object for inspection, eyes scan closely",
+      "spatial": "Person positioned close to object, viewing at comfortable angle"
+    },
+    {
+      "verb": "clean",
+      "pose": "Arms extended over or around object, body bent or upright",
+      "contact": "Hands rub or scrub object surface, cloth or tool applies friction",
+      "spatial": "Person positioned close to object, hands move across surface"
+    },
+    {
+      "verb": "control",
+      "pose": "Hands on controls or steering mechanism, body seated or standing alert",
+      "contact": "Hands grip steering wheel, buttons, or levers with firm pressure",
+      "spatial": "Person positioned at control interface, typically seated facing forward"
+    },
+    {
+      "verb": "cook",
+      "pose": "Standing at cooking surface, arms extended to stir or flip, attentive stance",
+      "contact": "Hands hold utensils that touch food, heat transfers through tools",
+      "spatial": "Person positioned before stove or cooking area, food at waist height"
+    },
+    {
+      "verb": "cut",
+      "pose": "Arm moves in sawing or chopping motion, body stabilized for control",
+      "contact": "Hand grips cutting tool, blade edge contacts object surface repeatedly",
+      "spatial": "Person positioned beside or over object, tool moves through material"
+    },
+    {
+      "verb": "cut_with",
+      "pose": "Dominant hand grips cutting tool, other hand stabilizes object, focused posture",
+      "contact": "Tool blade pressed and drawn across object, slicing motion applied",
+      "spatial": "Person over workspace, cutting tool between hands and object"
+    },
+    {
+      "verb": "direct",
+      "pose": "Arm extended pointing, body oriented toward target direction, commanding stance",
+      "contact": "Minimal physical contact, hand gestures guide object movement",
+      "spatial": "Person positioned to indicate path, hand points along desired trajectory"
+    },
+    {
+      "verb": "drag",
+      "pose": "Body leaning backward, arms extended pulling object, legs braced for effort",
+      "contact": "Hands grip object edge or handle, pulling force toward body",
+      "spatial": "Person positioned ahead of object, pulling along ground or surface"
+    },
+    {
+      "verb": "dribble",
+      "pose": "Knees bent in athletic stance, hand lowered pushing ball, body balanced",
+      "contact": "Palm and fingers tap or push ball downward repeatedly",
+      "spatial": "Person positioned above ball, hand alternates contact maintaining bounce"
+    },
+    {
+      "verb": "drink_with",
+      "pose": "Head tilted back or forward, arm raised bringing container to lips",
+      "contact": "Hand wraps around container, rim touches lips during sipping",
+      "spatial": "Container positioned at mouth level, tilted toward face"
+    },
+    {
+      "verb": "drive",
+      "pose": "Seated position, hands on steering wheel, feet on pedals, upright posture",
+      "contact": "Hands grip wheel, feet press pedals, body seated in driver position",
+      "spatial": "Person seated inside vehicle, positioned at controls facing forward"
+    },
+    {
+      "verb": "dry",
+      "pose": "Arms move in wiping or patting motion, body positioned over wet object",
+      "contact": "Towel or cloth pressed and rubbed against wet surface",
+      "spatial": "Person positioned close to object, towel moves across surface"
+    },
+    {
+      "verb": "eat",
+      "pose": "Head tilted slightly down, arm bent bringing food toward mouth",
+      "contact": "Hand holds food item, fingers pinch or grasp morsel",
+      "spatial": "Food held close to face, typically at mouth level or below"
+    },
+    {
+      "verb": "eat_at",
+      "pose": "Seated at table, torso upright, arms on table surface or holding utensils",
+      "contact": "Body seated on chair, arms rest on table edge during meal",
+      "spatial": "Person positioned at table, food items on surface before them"
+    },
+    {
+      "verb": "exit",
+      "pose": "Body moving through opening, legs stepping forward, leaving enclosed space",
+      "contact": "Hand may push door, body passes through opening",
+      "spatial": "Person transitions from inside to outside through doorway"
+    },
+    {
+      "verb": "feed",
+      "pose": "Arm extended toward recipient's mouth, hand holds food or utensil",
+      "contact": "Fingers hold food item, bringing it to another's mouth",
+      "spatial": "Person positioned facing recipient, food held at their mouth level"
+    },
+    {
+      "verb": "fill",
+      "pose": "Arm tilted pouring or scooping, body positioned over receiving container",
+      "contact": "Hand holds source container, contents flow into target vessel",
+      "spatial": "Source held above target container, liquid or material transfers downward"
+    },
+    {
+      "verb": "fly",
+      "pose": "Body seated in cockpit or standing controlling remote, hands on controls",
+      "contact": "Hands grip control stick or remote device, feet on pedals if applicable",
+      "spatial": "Person inside aircraft or positioned remotely, controlling flight from distance"
+    },
+    {
+      "verb": "greet",
+      "pose": "Body facing person, arm extended for handshake or waving gesture",
+      "contact": "Hand touches in handshake, or waves without physical contact",
+      "spatial": "Person faces other individual, arms reach toward social greeting distance"
+    },
+    {
+      "verb": "groom",
+      "pose": "Arms extended toward hair or body surface, focused on appearance",
+      "contact": "Hands hold brush, comb, or tool touching hair or fur",
+      "spatial": "Person positioned close to grooming target, tools at head level"
+    },
+    {
+      "verb": "hit",
+      "pose": "Arm swung backward then forward with force, body rotates for power",
+      "contact": "Hand, fist, or held object strikes target surface with impact",
+      "spatial": "Person positioned to reach target, striking from optimal angle"
+    },
+    {
+      "verb": "hold",
+      "pose": "Relaxed or focused stance, arms positioned to support object weight",
+      "contact": "Hands wrap around or under object, fingers grip securely",
+      "spatial": "Object held at various heights, typically between waist and shoulder"
+    },
+    {
+      "verb": "hop_on",
+      "pose": "Legs spring upward, body jumps landing on elevated object",
+      "contact": "Feet land on object surface, hands may grasp for balance",
+      "spatial": "Person transitions from ground to top of object via jump"
+    },
+    {
+      "verb": "hose",
+      "pose": "Arms extended holding hose nozzle, body positioned for water direction",
+      "contact": "Hands grip hose, water stream sprays onto target from distance",
+      "spatial": "Person stands apart from target, water arcs through space"
+    },
+    {
+      "verb": "hug",
+      "pose": "Arms wrapped around target, body pressed close, embrace posture",
+      "contact": "Arms encircle person or object, chest and hands make contact",
+      "spatial": "Person positioned directly against target, bodies touching frontally"
+    },
+    {
+      "verb": "hunt",
+      "pose": "Body crouched or alert, arms ready with weapon, tracking stance",
+      "contact": "Hands hold hunting weapon, minimal contact with prey until capture",
+      "spatial": "Person positioned tracking or approaching prey, maintaining pursuit distance"
+    },
+    {
+      "verb": "inspect",
+      "pose": "Body leaning in, head lowered examining closely, hands may rotate object",
+      "contact": "Fingers turn or hold object for detailed viewing from angles",
+      "spatial": "Person positioned very close to object, eyes at inspection level"
+    },
+    {
+      "verb": "install",
+      "pose": "Body positioned to fit component, arms extended placing part, focused effort",
+      "contact": "Hands position component, applying pressure to secure in place",
+      "spatial": "Person positioned at installation site, component moved into target location"
+    },
+    {
+      "verb": "jump",
+      "pose": "Legs bent then extended explosively, arms swing upward, body airborne",
+      "contact": "Feet push off ground forcefully, may land on object",
+      "spatial": "Person launches upward from ground, may clear or land on object"
+    },
+    {
+      "verb": "kick",
+      "pose": "Standing on one leg, kicking leg extended, upper body balanced backward",
+      "contact": "Foot makes impact with object surface, leg follows through",
+      "spatial": "Person stands beside or behind object, leg extends toward target"
+    },
+    {
+      "verb": "kiss",
+      "pose": "Head tilted forward, neck extended, lips pursed toward target",
+      "contact": "Lips press against person or object surface gently",
+      "spatial": "Face positioned very close to target, lips at contact point"
+    },
+    {
+      "verb": "lasso",
+      "pose": "Arm raised swinging rope in circular motion, body positioned for throw",
+      "contact": "Hand grips rope, loop thrown to encircle distant target",
+      "spatial": "Person positioned at distance, rope arcs through air toward target"
+    },
+    {
+      "verb": "launch",
+      "pose": "Arms extended pushing or releasing object, body exerts forward force",
+      "contact": "Hands release object at moment of projection, imparting momentum",
+      "spatial": "Person positioned behind trajectory, object propelled away forcefully"
+    },
+    {
+      "verb": "lick",
+      "pose": "Head lowered or tilted, tongue extended from mouth toward object",
+      "contact": "Tongue surface touches object, sliding across for tasting",
+      "spatial": "Face positioned very close to object, tongue reaches surface"
+    },
+    {
+      "verb": "lie_on",
+      "pose": "Body horizontal or reclined, full length resting on surface",
+      "contact": "Back, side, or front of body presses against object surface",
+      "spatial": "Person positioned fully on top of horizontal object, body extended"
+    },
+    {
+      "verb": "lift",
+      "pose": "Knees bent, back straight, arms under object, lifting upward with legs",
+      "contact": "Hands grip under or around object, arms raise load upward",
+      "spatial": "Person positioned below object initially, raising it to higher position"
+    },
+    {
+      "verb": "light",
+      "pose": "Hand extended toward object with ignition source, focused on flame point",
+      "contact": "Lighter or match flame touches object edge or wick",
+      "spatial": "Person positioned close with ignition source, flame at contact point"
+    },
+    {
+      "verb": "load",
+      "pose": "Bent forward lifting items, arms carrying objects to destination",
+      "contact": "Hands grip items, placing them into container or vehicle",
+      "spatial": "Person moves between source and loading area, transferring objects"
+    },
+    {
+      "verb": "lose",
+      "pose": "Body posture shows defeat or searching, arms may gesture confusion",
+      "contact": "No contact with lost object, hands may search empty space",
+      "spatial": "Person separated from object, spatial relationship broken or unknown"
+    },
+    {
+      "verb": "make",
+      "pose": "Hands positioned to assemble or create, body focused on construction task",
+      "contact": "Hands manipulate materials, tools shape or combine components",
+      "spatial": "Person positioned at workspace, materials within reach being assembled"
+    },
+    {
+      "verb": "milk",
+      "pose": "Seated or crouched beside animal, arms extended to udder, rhythmic motion",
+      "contact": "Hands grip teats, fingers squeeze rhythmically extracting milk",
+      "spatial": "Person positioned beside animal, hands under body at udder level"
+    },
+    {
+      "verb": "move",
+      "pose": "Body exerting effort, arms pushing or pulling object, legs braced",
+      "contact": "Hands press against object surface, force applied to relocate",
+      "spatial": "Person positioned beside or behind object, pushing along path"
+    },
+    {
+      "verb": "no_interaction",
+      "pose": "Body positioned near object without engagement, neutral stance",
+      "contact": "No physical contact between person and object",
+      "spatial": "Person and object share space but no active relationship"
+    },
+    {
+      "verb": "open",
+      "pose": "Arm extended toward object, hand positioned at opening mechanism",
+      "contact": "Fingers grip handle or edge, pulling or pushing to open",
+      "spatial": "Person stands facing object, positioned to access opening area"
+    },
+    {
+      "verb": "operate",
+      "pose": "Hands positioned at controls or tools, body in operating stance",
+      "contact": "Fingers press buttons, grip levers, or manipulate controls",
+      "spatial": "Person positioned at control interface, typically facing operational area"
+    },
+    {
+      "verb": "pack",
+      "pose": "Bent over container, arms folding and placing items methodically",
+      "contact": "Hands arrange objects, pressing items to fit compactly",
+      "spatial": "Person positioned over packing container, items organized inside"
+    },
+    {
+      "verb": "paint",
+      "pose": "Arm extended moving brush across surface, body positioned for reach",
+      "contact": "Brush bristles stroke surface, applying paint in sweeping motions",
+      "spatial": "Person positioned facing surface, brush moves across painting area"
+    },
+    {
+      "verb": "park",
+      "pose": "Seated in vehicle, hands steering into parking space, focused maneuvering",
+      "contact": "Hands on wheel, feet on pedals, controlling vehicle position",
+      "spatial": "Person inside vehicle, guiding it into designated parking location"
+    },
+    {
+      "verb": "pay",
+      "pose": "Arm extended offering payment, body facing recipient or machine",
+      "contact": "Hand holds cash or card, transferring to seller or inserting",
+      "spatial": "Person positioned at payment point, hand reaches toward transaction area"
+    },
+    {
+      "verb": "peel",
+      "pose": "Hands positioned to remove outer layer, fingers gripping edges",
+      "contact": "Fingers grasp skin or peel, pulling away from inner object",
+      "spatial": "Person holds object close, hands work at surface removing layer"
+    },
+    {
+      "verb": "pet",
+      "pose": "Arm extended toward animal, hand lowered to head or back",
+      "contact": "Palm and fingers stroke fur or surface gently, repetitive motion",
+      "spatial": "Person positioned beside animal, hand at head or back level"
+    },
+    {
+      "verb": "pick",
+      "pose": "Arm extended toward plant or object, fingers positioned to pluck",
+      "contact": "Fingers pinch stem or object, pulling gently to detach",
+      "spatial": "Person positioned close to source, hand reaches to picking point"
+    },
+    {
+      "verb": "pick_up",
+      "pose": "Knees bent lowering body, arms extended downward to grasp object",
+      "contact": "Hands grip object from ground, lifting upward to carry",
+      "spatial": "Person bends down to ground level, raising object to standing"
+    },
+    {
+      "verb": "point",
+      "pose": "Arm extended outward, index finger directed toward target, body oriented",
+      "contact": "No physical contact, finger indicates direction through gesture",
+      "spatial": "Person positioned to indicate target, arm extended along pointing line"
+    },
+    {
+      "verb": "pour",
+      "pose": "Arm raised tilting container, body balanced controlling liquid flow",
+      "contact": "Hand grips container, liquid flows from spout into receiving vessel",
+      "spatial": "Source container held above target, liquid streams downward"
+    },
+    {
+      "verb": "pull",
+      "pose": "Arms bent or extended, body leaning backward, legs braced against force",
+      "contact": "Hands grasp object edge or handle, force directed toward body",
+      "spatial": "Person positioned in front of object, pulling toward themselves"
+    },
+    {
+      "verb": "push",
+      "pose": "Arms extended, body leaning forward, legs braced for force transfer",
+      "contact": "Palms or hands press against surface, applying forward force",
+      "spatial": "Person positioned behind object, pushing away from body"
+    },
+    {
+      "verb": "race",
+      "pose": "Body in full running motion, legs pumping fast, arms swinging",
+      "contact": "Minimal contact with vehicle or minimal if running with object",
+      "spatial": "Person positioned competing alongside others, moving forward rapidly"
+    },
+    {
+      "verb": "read",
+      "pose": "Head tilted down, eyes focused on text, body seated or standing",
+      "contact": "Hands hold object open or stabilized, fingers may point",
+      "spatial": "Object held at comfortable reading distance, typically lap to eye level"
+    },
+    {
+      "verb": "release",
+      "pose": "Arms extended, hands opening to let go, body prepared for separation",
+      "contact": "Fingers open releasing grip, object separates from hands",
+      "spatial": "Person positioned holding object, then creating distance as released"
+    },
+    {
+      "verb": "repair",
+      "pose": "Body positioned to access broken area, hands working with tools",
+      "contact": "Hands manipulate tools and parts, fixing damaged components",
+      "spatial": "Person positioned close to repair site, tools between hands and object"
+    },
+    {
+      "verb": "ride",
+      "pose": "Person seated or standing, legs straddling, body leaning forward or upright",
+      "contact": "Hands grip handlebars or reins, legs press against sides",
+      "spatial": "Person positioned on top of object, facing forward, centered above"
+    },
+    {
+      "verb": "row",
+      "pose": "Seated with legs braced, arms pulling oars backward, torso rocking",
+      "contact": "Hands grip oar handles, pulling through water in rowing motion",
+      "spatial": "Person seated in boat, oars extend outward into water"
+    },
+    {
+      "verb": "run",
+      "pose": "Body leaning forward in running gait, legs alternating rapidly, arms pumping",
+      "contact": "Feet strike ground in running pattern, minimal other contact",
+      "spatial": "Person moving rapidly forward, maintaining forward trajectory"
+    },
+    {
+      "verb": "sail",
+      "pose": "Standing at helm or deck, hands on controls, body balanced",
+      "contact": "Hands grip wheel or ropes, feet planted on deck",
+      "spatial": "Person positioned on boat, controlling direction via wind power"
+    },
+    {
+      "verb": "scratch",
+      "pose": "Arm extended to affected area, fingers positioned for scratching motion",
+      "contact": "Fingernails rake across surface repeatedly, back and forth",
+      "spatial": "Person positioned to reach itchy area, fingers at contact point"
+    },
+    {
+      "verb": "scrub",
+      "pose": "Arm moves vigorously back and forth or in circles, body leaning into motion",
+      "contact": "Hand or tool presses firmly against surface, friction applied repeatedly",
+      "spatial": "Person positioned close to surface, leaning over to apply pressure"
+    },
+    {
+      "verb": "serve",
+      "pose": "Arm extended offering food or item, body in serving posture",
+      "contact": "Hands hold serving dish or item, presenting to recipient",
+      "spatial": "Person positioned near recipient, offering at comfortable receiving height"
+    },
+    {
+      "verb": "set",
+      "pose": "Arms lowering object to destination, body bent or upright placing carefully",
+      "contact": "Hands hold object until placed, releasing gently at destination",
+      "spatial": "Person positions object at target location, hands guide placement"
+    },
+    {
+      "verb": "shear",
+      "pose": "Arms operating shearing tool, body positioned for cutting control",
+      "contact": "Hands grip shears, blades cut through wool or material",
+      "spatial": "Person positioned close to shearing target, tools at cutting surface"
+    },
+    {
+      "verb": "sign",
+      "pose": "Arm lowered to writing surface, hand grips pen, focused posture",
+      "contact": "Pen touches paper, hand writes signature in flowing motion",
+      "spatial": "Person positioned at writing surface, paper at comfortable writing height"
+    },
+    {
+      "verb": "sip",
+      "pose": "Head tilted slightly, arm raises cup to lips, body relaxed",
+      "contact": "Cup rim touches lips, small amount of liquid drawn into mouth",
+      "spatial": "Cup held at mouth level, tilted gently toward face"
+    },
+    {
+      "verb": "sit_at",
+      "pose": "Body seated on chair, torso upright at table, arms on surface",
+      "contact": "Buttocks on seat, arms may rest on table edge",
+      "spatial": "Person positioned at table, seated facing work or dining surface"
+    },
+    {
+      "verb": "sit_on",
+      "pose": "Hips lowered, legs bent or extended, torso upright or leaning",
+      "contact": "Buttocks and thighs rest on surface, weight distributed evenly",
+      "spatial": "Person positioned directly on top of object, body centered above"
+    },
+    {
+      "verb": "slide",
+      "pose": "Body positioned on sliding surface, legs extended, arms balancing or steering",
+      "contact": "Body surface contacts slide, friction allows downward motion",
+      "spatial": "Person positioned on inclined surface, moving downward along slope"
+    },
+    {
+      "verb": "smell",
+      "pose": "Head tilted toward object, nose positioned close, inhaling deeply",
+      "contact": "Nose positioned very near object, no direct touch required",
+      "spatial": "Face positioned close to object, nose at smelling distance"
+    },
+    {
+      "verb": "smoke",
+      "pose": "Hand raised near face, head upright or slightly tilted, inhaling posture",
+      "contact": "Fingers hold cigarette or pipe, lips touch object to inhale",
+      "spatial": "Object held at mouth level, smoke may be visible near face"
+    },
+    {
+      "verb": "snowboard",
+      "pose": "Knees bent deep, body turned sideways, arms extended for balance",
+      "contact": "Feet strapped securely onto board bindings, board contacts snow",
+      "spatial": "Person stands on board, sliding down snowy incline"
+    },
+    {
+      "verb": "spin",
+      "pose": "Body rotating, arms extended or close, maintaining balance while turning",
+      "contact": "Hands may grip object to rotate it, or body spins",
+      "spatial": "Person positioned at center of rotation, spinning in place"
+    },
+    {
+      "verb": "squeeze",
+      "pose": "Arms bent, hands positioned to compress object, body applying pressure",
+      "contact": "Fingers and palms press inward, compressing object from sides",
+      "spatial": "Person holds object between hands, applying inward force"
+    },
+    {
+      "verb": "stab",
+      "pose": "Arm raised then thrust downward or forward, body provides force",
+      "contact": "Sharp implement pierces object surface, penetrating deeply",
+      "spatial": "Person positioned to drive implement into target with force"
+    },
+    {
+      "verb": "stand_on",
+      "pose": "Legs straight supporting full body weight, feet planted on surface",
+      "contact": "Soles of feet press against object surface, weight distributed",
+      "spatial": "Person positioned vertically on top of object, standing upright"
+    },
+    {
+      "verb": "stand_under",
+      "pose": "Body positioned beneath object, standing upright or slightly crouched",
+      "contact": "Minimal contact or object rests on head or shoulders",
+      "spatial": "Person positioned directly below object, object overhead"
+    },
+    {
+      "verb": "stick",
+      "pose": "Arm extended pressing adhesive object to surface, holding firmly",
+      "contact": "Fingers press object until adhesive bonds with surface",
+      "spatial": "Person positioned to apply pressure, object between hand and surface"
+    },
+    {
+      "verb": "stir",
+      "pose": "Arm moves in circular motion, hand grips utensil, wrist rotating",
+      "contact": "Spoon or tool rotates through liquid or mixture continuously",
+      "spatial": "Person positioned above container, utensil moves in circular pattern"
+    },
+    {
+      "verb": "stop_at",
+      "pose": "Body decelerating, legs slowing movement, coming to stationary position",
+      "contact": "Feet on ground or in vehicle, stopping at designated location",
+      "spatial": "Person positioned at stopping point, ceasing forward motion"
+    },
+    {
+      "verb": "straddle",
+      "pose": "Legs spread wide on either side of object, body centered",
+      "contact": "Inner thighs and groin area contact object top, legs grip sides",
+      "spatial": "Person positioned with object between legs, sitting or standing astride"
+    },
+    {
+      "verb": "surf",
+      "pose": "Crouched or standing sideways, knees bent, arms adjusting for balance",
+      "contact": "Feet planted on board surface, no hand contact unless paddling",
+      "spatial": "Person stands on board, moving along water surface or wave"
+    },
+    {
+      "verb": "swing",
+      "pose": "Body in motion forward and backward, legs pumping, arms holding ropes",
+      "contact": "Hands grip swing chains or ropes, body seated or standing on platform",
+      "spatial": "Person positioned on swing, moving in pendulum arc through space"
+    },
+    {
+      "verb": "tag",
+      "pose": "Arm extended reaching toward person, hand open for touching",
+      "contact": "Hand taps person or object briefly, making contact then releasing",
+      "spatial": "Person positioned within reaching distance, hand extended to touch"
+    },
+    {
+      "verb": "talk_on",
+      "pose": "Hand raised holding phone to ear, head tilted, speaking posture",
+      "contact": "Phone pressed against ear, hand grips device securely",
+      "spatial": "Phone positioned at ear level, mouth oriented toward microphone"
+    },
+    {
+      "verb": "teach",
+      "pose": "Body oriented toward students, arms gesturing or pointing, authoritative stance",
+      "contact": "Hands may hold teaching materials or gesture without contact",
+      "spatial": "Person positioned facing students, often at front of space"
+    },
+    {
+      "verb": "text_on",
+      "pose": "Head lowered viewing screen, thumbs or fingers positioned over keyboard",
+      "contact": "Fingers tap screen or keyboard, hands hold device",
+      "spatial": "Device held at comfortable viewing distance, typically waist to chest level"
+    },
+    {
+      "verb": "throw",
+      "pose": "Arm extended backward then forward, body rotates, weight shifts forward",
+      "contact": "Hand releases object at peak of throwing motion, imparting velocity",
+      "spatial": "Person positioned behind trajectory, object travels away through air"
+    },
+    {
+      "verb": "tie",
+      "pose": "Hands positioned to manipulate string or rope, fingers working knot",
+      "contact": "Fingers loop and pull material, creating knot through manipulation",
+      "spatial": "Person positioned close to tying point, hands work at knot location"
+    },
+    {
+      "verb": "toast",
+      "pose": "Arm raised holding glass, body upright in celebratory posture",
+      "contact": "Hand grips glass stem or body, raising in toasting gesture",
+      "spatial": "Glass raised above table level, person faces companions"
+    },
+    {
+      "verb": "train",
+      "pose": "Body demonstrating or instructing movement, arms gesturing or guiding",
+      "contact": "Hands may guide trainee's body position or hold training equipment",
+      "spatial": "Person positioned near trainee, demonstrating or assisting closely"
+    },
+    {
+      "verb": "turn",
+      "pose": "Arms rotating object or body rotating, twisting motion applied",
+      "contact": "Hands grip object, applying rotational force around axis",
+      "spatial": "Person positioned to apply torque, object rotates in place"
+    },
+    {
+      "verb": "type_on",
+      "pose": "Seated or standing at keyboard, fingers positioned over keys, focused posture",
+      "contact": "Fingers press keys in typing pattern, rapid sequential contact",
+      "spatial": "Person positioned facing keyboard, hands at typing height"
+    },
+    {
+      "verb": "walk",
+      "pose": "Upright posture, legs alternating in walking gait, arms swinging naturally",
+      "contact": "Feet contact ground in heel-toe pattern, rhythmic stepping motion",
+      "spatial": "Person moving forward along path, maintaining steady pace"
+    },
+    {
+      "verb": "wash",
+      "pose": "Arms extended over or around object, body positioned for scrubbing",
+      "contact": "Hands rub surface with soap and water, applying friction",
+      "spatial": "Person positioned close to washing target, hands move across surface"
+    },
+    {
+      "verb": "watch",
+      "pose": "Body oriented toward object, eyes focused, attentive observing posture",
+      "contact": "No physical contact, visual attention directed at object",
+      "spatial": "Person positioned with clear view, facing object being observed"
+    },
+    {
+      "verb": "wave",
+      "pose": "Arm raised, hand open moving side to side, friendly gesture",
+      "contact": "No contact, hand moves through air in waving motion",
+      "spatial": "Person positioned facing recipient, hand at visible height"
+    },
+    {
+      "verb": "wear",
+      "pose": "Body positioned with object on body surface, natural stance",
+      "contact": "Object rests on body, touching skin or other clothing",
+      "spatial": "Object positioned on designated body part, person inside or under"
+    },
+    {
+      "verb": "wield",
+      "pose": "Arms positioned to control tool or weapon, body in ready stance",
+      "contact": "Hands grip object firmly, maintaining control during use",
+      "spatial": "Person holds object ready for action, positioned for effective use"
+    },
+    {
+      "verb": "zip",
+      "pose": "Hand positioned at zipper pull, arm moving upward or downward",
+      "contact": "Fingers grip zipper pull, sliding along track to close or open",
+      "spatial": "Person positioned facing zippered object, hand moves along zipper path"
+    }
+  ]
+}

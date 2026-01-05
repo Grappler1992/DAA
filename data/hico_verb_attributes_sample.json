@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "num_verbs": 117,
+    "attributes": ["pose", "contact", "spatial"],
+    "generation_method": "Manual template - Replace with actual descriptions",
+    "description": "Verb-level attribute descriptions for HICO-DET zero-shot HOI detection"
+  },
+  "verb_attributes": [
+    {
+      "verb": "ride",
+      "pose": "Person seated or standing, legs straddling, body leaning forward or upright",
+      "contact": "Hands grip handlebars or reins, legs press against sides of object",
+      "spatial": "Person positioned on top of object, facing forward, centered above"
+    },
+    {
+      "verb": "carry",
+      "pose": "Upright stance, arms bent or extended, shoulders aligned with load",
+      "contact": "Hands grasp object firmly, arms support weight from below or sides",
+      "spatial": "Object held close to body or at arm's length, typically waist to chest level"
+    },
+    {
+      "verb": "kick",
+      "pose": "Standing on one leg, kicking leg extended, upper body balanced backward",
+      "contact": "Foot makes impact with object surface, leg follows through motion",
+      "spatial": "Person stands beside or behind object, leg extends toward target"
+    },
+    {
+      "verb": "hold",
+      "pose": "Relaxed or focused stance, arms positioned to support object weight",
+      "contact": "Hands wrap around or under object, fingers grip securely",
+      "spatial": "Object held at various heights, typically between waist and shoulder level"
+    },
+    {
+      "verb": "sit_on",
+      "pose": "Hips lowered, legs bent or extended, torso upright or leaning",
+      "contact": "Buttocks and thighs rest on object surface, weight distributed evenly",
+      "spatial": "Person positioned directly on top of object, body centered above base"
+    },
+    {
+      "verb": "eat",
+      "pose": "Head tilted slightly down, arm bent bringing food toward mouth",
+      "contact": "Hand holds food item, fingers pinch or grasp object",
+      "spatial": "Food held close to face, typically at mouth level or below"
+    },
+    {
+      "verb": "drink_with",
+      "pose": "Head tilted back or forward, arm raised bringing container to mouth",
+      "contact": "Hand wraps around container, fingers grip sides or handle",
+      "spatial": "Container positioned at mouth level, tilted toward face"
+    },
+    {
+      "verb": "throw",
+      "pose": "Arm extended backward then forward, body rotates, weight shifts",
+      "contact": "Hand releases object at peak of throwing motion, fingers open",
+      "spatial": "Person stands behind trajectory, object moves away from body"
+    },
+    {
+      "verb": "catch",
+      "pose": "Arms extended forward, hands open, body positioned to receive object",
+      "contact": "Hands close around incoming object, fingers grip upon contact",
+      "spatial": "Person faces toward approaching object, hands positioned along trajectory"
+    },
+    {
+      "verb": "push",
+      "pose": "Arms extended, body leaning forward, legs braced for force transfer",
+      "contact": "Palms or hands press against object surface, applying forward force",
+      "spatial": "Person positioned behind object, pushing in direction away from body"
+    },
+    {
+      "verb": "pull",
+      "pose": "Arms bent or extended, body leaning backward, legs braced against floor",
+      "contact": "Hands grasp object edge or handle, fingers pull toward body",
+      "spatial": "Person positioned in front of or beside object, pulling toward body"
+    },
+    {
+      "verb": "open",
+      "pose": "Arm extended toward object, hand positioned at opening mechanism",
+      "contact": "Fingers grip handle or edge, hand pulls or pushes to open",
+      "spatial": "Person stands in front of object, facing the opening area"
+    },
+    {
+      "verb": "wash",
+      "pose": "Arms extended over or around object, body bent or upright",
+      "contact": "Hands rub or scrub object surface, applying cleaning motion",
+      "spatial": "Person positioned close to object, hands move across surface"
+    },
+    {
+      "verb": "cut",
+      "pose": "Arm moves in sawing or chopping motion, body stabilized",
+      "contact": "Hand grips cutting tool, blade edge contacts object surface",
+      "spatial": "Person positioned beside or over object, tool moves across or into object"
+    },
+    {
+      "verb": "read",
+      "pose": "Head tilted down, eyes focused on object, body seated or standing",
+      "contact": "Hands hold object open or stabilized, fingers may point at text",
+      "spatial": "Object held at comfortable reading distance, typically lap to eye level"
+    },
+    {
+      "verb": "adjust",
+      "pose": "TODO: Claude/ChatGPT로 생성 필요",
+      "contact": "TODO: Claude/ChatGPT로 생성 필요",
+      "spatial": "TODO: Claude/ChatGPT로 생성 필요"
+    },
+    {
+      "verb": "assemble",
+      "pose": "TODO: Claude/ChatGPT로 생성 필요",
+      "contact": "TODO: Claude/ChatGPT로 생성 필요",
+      "spatial": "TODO: Claude/ChatGPT로 생성 필요"
+    }
+  ]
+}

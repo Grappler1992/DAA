@@ -33,12 +33,24 @@ def main(rank, args):
         rank=rank
     )
 
+    # [Solution 1] Reduce batch size to 2 to prevent CUDA OOM
+    if args.batch_size > 2:
+        if rank == 0:
+            print(f"[INFO] Automatically reducing batch size from {args.batch_size} to 2 to fix CUDA OOM.")
+        args.batch_size = 2
+
+    # [Solution 2] Enable AMP to save memory
+    if not args.amp:
+        if rank == 0:
+            print(f"[INFO] Automatically enabling AMP to fix CUDA OOM.")
+        args.amp = True
+
     # Fix seed
     seed = args.seed + dist.get_rank()
     torch.manual_seed(seed)
     np.random.seed(seed)
     random.seed(seed)
-    torch.cuda.set_device(rank)
+    torch.cuda.set_device(args.local_rank)
 
 
     args.clip_model_name = args.clip_dir_vit.split('/')[-1].split('.')[0]
@@ -106,7 +118,8 @@ def main(rank, args):
         find_unused_parameters=True,
         cache_dir=args.output_dir,
         test_loader=test_loader,
-        args=args
+        args=args,
+        device=args.local_rank
     )
 
     if args.cache:
@@ -164,13 +177,34 @@ def main(rank, args):
         p.requires_grad = False
 
     for n, p in lain.clip_head.named_parameters():
-        if n.startswith('visual.positional_embedding') or n.startswith('visual.ln_post') or n.startswith('visual.proj'): 
+        if n.startswith('visual.positional_embedding') or n.startswith('visual.ln_post') or n.startswith('visual.proj'):
             p.requires_grad = True
         elif 'adaptermlp' in n or "prompt_learner" in n:
+            p.requires_grad = True
+        elif 'attribute_prompt_learner' in n:  # NEW: Enable attribute prompt learner
             p.requires_grad = True
         elif 'visual_prompt' in n:
             p.requires_grad = True
         else: p.requires_grad = False
+
+    # DAA: Enable gradients for attribute-aware modules (4 components)
+    # 1. attribute_attention: Cross-attention layers (3 branches × low-rank attention)
+    # 2. adaptive_gating: Learnable scalars for attribute weighting
+    # 3. daa_input_proj: Visual feature projection (512→768, identity init)
+    # 4. ho_proj_768: HO token projection (1024→768, fixed 2025-12-30)
+    if hasattr(args, 'use_attributes') and args.use_attributes:
+        for n, p in lain.named_parameters():
+            if 'attribute_attention' in n or 'adaptive_gating' in n or \
+               'daa_input_proj' in n or 'ho_proj_768' in n:
+                p.requires_grad = True
+            # [방안 2] daa_text_proj 고정 옵션 - LLM embedding 왜곡 방지
+            if 'daa_text_proj' in n:
+                if getattr(args, 'freeze_text_proj', False):
+                    p.requires_grad = False
+                    if rank == 0:
+                        print(f"[DAA] Freezing {n} to preserve LLM embeddings for unseen verbs")
+                else:
+                    p.requires_grad = True
 
     param_dicts = [
         {
@@ -220,11 +254,20 @@ if __name__ == '__main__':
     print('WORLD_SIZE ' + str(os.environ.get("WORLD_SIZE",1)))
 
 
-    os.environ["MASTER_ADDR"] = "localhost"
-    local_rank = int(os.environ.get("LOCAL_RANK",0))
-    args.local_rank = local_rank
-    if local_rank == 0:
-        wandb.init(project='LAIN', name=args.output_dir)
+    if "MASTER_ADDR" not in os.environ:
+        os.environ["MASTER_ADDR"] = "localhost"
 
-    args.world_size = int(os.environ.get("WORLD_SIZE",1))
-    main(local_rank,args)
+    if "RANK" in os.environ and "WORLD_SIZE" in os.environ:
+        args.rank = int(os.environ["RANK"])
+        args.world_size = int(os.environ["WORLD_SIZE"])
+        args.local_rank = int(os.environ["LOCAL_RANK"])
+    else:
+        args.rank = 0
+        args.world_size = 1
+        args.local_rank = 0
+
+    if args.rank == 0:
+        run_name = args.wandb_run_name if args.wandb_run_name is not None else args.output_dir
+        wandb.init(project=args.wandb_project, name=run_name)
+
+    main(args.rank, args)
